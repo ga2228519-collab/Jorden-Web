@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Jorden</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" type="image/jpeg" href="images/new_logo.jpg">
+    <style>
+        /* ===== RESET & VARIABLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-red: #ce1126;
+            --primary-green: #006233;
+            --primary-black: #000000;
+            --primary-white: #ffffff;
+            --gray-light: #f8f9fa;
+            --gray-dark: #343a40;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            line-height: 1.6;
+            color: var(--gray-dark);
+            background: var(--gray-light);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== LOADER ===== */
+        .loader-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-black);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loader-wrapper.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader {
+            width: 100px;
+            height: 60px;
+            background: linear-gradient(135deg, #ce1126 0%, #006233 50%, #000000 100%);
+            animation: wave 1.5s ease-in-out infinite;
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: skewX(0deg); }
+            50% { transform: skewX(10deg); }
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: #ffffff;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        body {
+            padding-top: 90px; /* تعويض لمساحة الـ Navbar الثابت */
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* ===== LOGO ===== */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-arabic {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--primary-red);
+            line-height: 1.2;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .logo-english {
+            font-size: 0.9rem;
+            color: var(--primary-green);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* ===== NAVIGATION LINKS ===== */
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: var(--gray-dark);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 16px;
+            position: relative;
+            transition: all 0.3s ease;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #ce1126, #006233);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-red);
+            background: rgba(206, 17, 38, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .nav-link:hover::before {
+            width: 30px;
+        }
+
+        .nav-link.active {
+            color: var(--primary-red);
+            background: rgba(206, 17, 38, 0.1);
+        }
+
+        .nav-link.active::before {
+            width: 30px;
+        }
+
+        /* ===== MOBILE MENU ===== */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 30px;
+            height: 3px;
+            background: var(--gray-dark);
+            transition: var(--transition);
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        /* ===== PAGE HEADER ===== */
+          .page-header {
+            height: 400px;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('images/petra.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+        }
+
+        .page-header-content {
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-header h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.95;
+        }
+
+        /* ===== SECTION HEADER ===== */
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-subtitle {
+            display: block;
+            color: var(--primary-red);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--gray-dark);
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #ce1126, #006233, #000000);
+            border-radius: 2px;
+        }
+
+        /* ===== TIMELINE SECTION ===== */
+        .timeline-section {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background: linear-gradient(180deg, #ce1126, #006233, #000000);
+            top: 0;
+            bottom: 0;
+            right: 50%;
+            margin-right: -3px;
+            border-radius: 3px;
+            box-shadow: 0 0 15px rgba(206,17,38,0.3);
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+            animation: slideIn 0.8s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .timeline-item:nth-child(1) { animation-delay: 0.2s; }
+        .timeline-item:nth-child(2) { animation-delay: 0.4s; }
+        .timeline-item:nth-child(3) { animation-delay: 0.6s; }
+        .timeline-item:nth-child(4) { animation-delay: 0.8s; }
+        .timeline-item:nth-child(5) { animation-delay: 1s; }
+        .timeline-item:nth-child(6) { animation-delay: 1.2s; }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .timeline-item:nth-child(odd) {
+            right: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            right: 50%;
+        }
+
+        .timeline-content {
+            padding: 35px;
+            background: var(--gray-light);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            transition: var(--transition);
+            border: 1px solid rgba(206,17,38,0.1);
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(206,17,38,0.15);
+            border-color: var(--primary-red);
+        }
+
+        .timeline-content::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            width: 0;
+            height: 0;
+            border-style: solid;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::after {
+            left: -15px;
+            border-width: 10px 15px 10px 0;
+            border-color: transparent var(--gray-light) transparent transparent;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::after {
+            right: -15px;
+            border-width: 10px 0 10px 15px;
+            border-color: transparent transparent transparent var(--gray-light);
+        }
+
+        .timeline-year {
+            display: inline-block;
+            padding: 8px 25px;
+            background: var(--primary-red);
+            color: white;
+            border-radius: 50px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(206,17,38,0.3);
+        }
+
+        .timeline-item:nth-child(even) .timeline-year {
+            background: var(--primary-green);
+            box-shadow: 0 5px 15px rgba(0,98,51,0.3);
+        }
+
+        .timeline-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--primary-red);
+        }
+
+        .timeline-item:nth-child(even) .timeline-content h3 {
+            color: var(--primary-green);
+        }
+
+        .timeline-content p {
+            color: #666;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        /* ===== KINGS SECTION ===== */
+        .kings-section {
+            padding: 80px 0;
+            background: var(--gray-light);
+        }
+
+        .kings-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .king-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .king-card:hover {
+            transform: translateY(-20px);
+            box-shadow: 0 30px 50px rgba(206,17,38,0.2);
+        }
+
+        .king-image {
+            height: 280px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .king-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, transparent, rgba(206,17,38,0.3));
+            z-index: 1;
+        }
+
+        .king-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+           .king-card:hover .king-image {
+            transform: scale(1.05);
+        }
+
+        /* Media & Documentary Section */
+
+        @media (max-width: 768px) {
+        }
+
+        .king-info {
+            padding: 25px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .king-info h3 {
+            color: var(--primary-red);
+            margin-bottom: 8px;
+            font-size: 1.5rem;
+        }
+
+        .king-years {
+            color: var(--primary-green);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .king-info p {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* ===== STATS SECTION ===== */
+        .stats-section {
+            padding: 60px 0;
+            background: linear-gradient(135deg, var(--primary-red), var(--primary-green));
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-item {
+            animation: fadeInScale 1s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .stat-item:nth-child(1) { animation-delay: 0.2s; }
+        .stat-item:nth-child(2) { animation-delay: 0.4s; }
+        .stat-item:nth-child(3) { animation-delay: 0.6s; }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .stat-number {
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .stat-label {
+            font-size: 1.3rem;
+            opacity: 0.95;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--gray-dark);
+            color: white;
+            padding: 80px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-info h3 {
+            color: var(--primary-red);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .footer-info p {
+            color: #aaa;
+            line-height: 1.8;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: var(--primary-red);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .social-links a:hover {
+            background: var(--primary-green);
+            transform: translateY(-8px) rotate(360deg);
+        }
+
+        .footer-links h4 {
+            color: var(--primary-red);
+            margin-bottom: 25px;
+            font-size: 1.3rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-red);
+            padding-right: 10px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            color: #aaa;
+        }
+
+        .footer-bottom p {
+            margin: 5px 0;
+        }
+
+        /* ===== BACK TO TOP ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 55px;
+            height: 55px;
+            background: var(--primary-red);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+            font-size: 1.3rem;
+            box-shadow: 0 5px 20px rgba(206,17,38,0.4);
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--primary-green);
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0,98,51,0.4);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .kings-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+            
+            .stats-grid {
+                gap: 30px;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 25px;
+                box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .page-header p {
+                font-size: 1rem;
+                padding: 0 20px;
+            }
+
+            .timeline::after {
+                right: 31px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-right: 70px;
+                padding-left: 25px;
+            }
+
+            .timeline-item:nth-child(even) {
+                right: 0;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content::after,
+            .timeline-item:nth-child(even) .timeline-content::after {
+                left: -15px;
+                border-width: 10px 15px 10px 0;
+                border-color: transparent var(--gray-light) transparent transparent;
+            }
+
+            .kings-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .stat-number {
+                font-size: 3rem;
+            }
+
+            .stat-label {
+                font-size: 1.1rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .logo-shape {
+                width: 55px;
+                height: 55px;
+            }
+
+            .logo-number {
+                font-size: 1.4rem;
+            }
+
+            .logo-arabic {
+                font-size: 1.2rem;
+            }
+
+            .logo-english {
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .timeline-content {
+                padding: 25px;
+            }
+
+            .timeline-content h3 {
+                font-size: 1.4rem;
+            }
+
+            .timeline-content p {
+                font-size: 1rem;
+            }
+
+            .king-card {
+                margin: 0 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loader -->
+    <div class="loader-wrapper" id="loader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Navbar with new logo -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <img src="images/new_logo.jpg" alt="Logo" class="logo-img">
+                <div class="logo-text">
+                    <span class="logo-arabic">Web Jorden</span>
+                    <span class="logo-english">Jordan Independence</span>
+                </div>
+            </div>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+                <li><a href="history.html" class="nav-link active">التاريخ</a></li>
+                <li><a href="gallery.html" class="nav-link">المعرض</a></li>
+                <li><a href="events.html" class="nav-link">الفعاليات</a></li>
+                <li><a href="contact.html" class="nav-link">اتصل بنا</a></li>
+            
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="page-header-content">
+            <p>رحلة عبر الزمن في مسيرة الأردن المجيدة</p>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">محطات تاريخية</span>
+                <h2 class="section-title">الرحلة نحو الاستقلال</h2>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="timeline-year">1921</span>
+                        <h3>تأسيس إمارة شرق الأردن</h3>
+                        <p>تأسيس الإمارة تحت قيادة الأمير عبد الله الأول بن الحسين، وبداية بناء الدولة الأردنية الحديثة.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="timeline-year">1928</span>
+                        <h3>معاهدة 1928</h3>
+                        <p>توقيع المعاهدة الأردنية البريطانية التي منحت الأردن حكماً ذاتياً موسعاً.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="timeline-year">1946</span>
+                        <h3>إعلان الاستقلال</h3>
+                        <p>في 25 أيار 1946، استقل الأردن وأصبح المملكة الأردنية الهاشمية بقيادة الملك عبد الله الأول.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="timeline-year">1952</span>
+                        <h3>تولي الملك الحسين</h3>
+                        <p>تولي جلالة الملك الحسين بن طلال الحكم، وبداية عصر من التطور والازدهار.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="timeline-year">1999</span>
+                        <h3>تولي الملك عبد الله الثاني</h3>
+                        <p>تولي جلالة الملك عبد الله الثاني ابن الحسين، ومواصلة مسيرة البناء والتطوير.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="timeline-year">2025</span>
+                        <h3>الذكرى 80 للاستقلال</h3>
+                        <p>الاحتفال بالذكرى التاسعة والسبعين لعيد الاستقلال في ظل قيادة جلالة الملك عبد الله الثاني.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">80</div>
+                    <div class="stat-label">عاماً من الاستقلال</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">ملوك هاشميون</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">محافظة</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kings Section -->
+    <section class="kings-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">قادة الأردن</span>
+                <h2 class="section-title">الملوك الهاشميون</h2>
+            </div>
+
+            <div class="kings-grid">
+                <div class="king-card">
+                    <div class="king-image">
+                        <img src="images/king_abdullah_i.jpg" alt="الملك عبد الله الأول">
+                    </div>
+                    <div class="king-info">
+                        <h3>الملك عبد الله الأول</h3>
+                        <p class="king-years">1946 - 1951</p>
+                        <p>مؤسس المملكة الأردنية الهاشمية</p>
+                    </div>
+                </div>
+
+                <div class="king-card">
+                    <div class="king-image">
+                        <img src="images/king_talal.jpg" alt="الملك طلال">
+                    </div>
+                    <div class="king-info">
+                        <h3>الملك طلال</h3>
+                        <p class="king-years">1951 - 1952</p>
+                        <p>صاحب الدستور الأردني</p>
+                    </div>
+                </div>
+
+                <div class="king-card">
+                    <div class="king-image">
+                        <img src="images/king_hussein.jpg" alt="الملك الحسين">
+                    </div>
+                    <div class="king-info">
+                        <h3>الملك الحسين</h3>
+                        <p class="king-years">1952 - 1999</p>
+                        <p>باني الأردن الحديث</p>
+                    </div>
+                </div>
+
+                <div class="king-card">
+                    <div class="king-image">
+                        <img src="images/king_abdullah_ii.jpg" alt="الملك عبد الله الثاني">
+                    </div>
+                    <div class="king-info">
+                        <h3>الملك عبد الله الثاني</h3>
+                        <p class="king-years">1999 - حتى الآن</p>
+                        <p>قائد التحديث والتطوير</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <h3>Web Jorden</h3>
+                    <p>الموقع الرسمي للاحتفال بعيد الاستقلال الـ 80 للمملكة الأردنية الهاشمية</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/King.AbdullaII/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://x.com/KingAbdullahII" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/rhcjo/" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/rhcjo" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="history.html">التاريخ</a></li>
+                        <li><a href="gallery.html">المعرض</a></li>
+                        <li><a href="events.html">الفعاليات</a></li>
+                        <li><a href="contact.html">اتصل بنا</a></li>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>مصادر</h4>
+                    <ul>
+                        <li><a href="#">الأناشيد الوطنية</a></li>
+                        <li><a href="#">الأفلام الوثائقية</a></li>
+                        <li><a href="#">الكتب والمقالات</a></li>
+                        <li><a href="#">الأرشيف الملكي</a></li>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>الدعم</h4>
+                    <ul>
+                        <li><a href="#">الأسئلة الشائعة</a></li>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                        <li><a href="#">شروط الاستخدام</a></li>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>جميع الحقوق محفوظة &copy; 2025 - عيد الاستقلال الأردني 80</p>
+                <p>عاش الأردن حراً أبياً</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <a href="#" class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script>
+        // ===== HISTORY PAGE JAVASCRIPT =====
+        
+        // Loader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1000);
+        });
+
+        // Navbar
+        const navbar = document.getElementById('navbar');
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        // Scroll effect
+        window.addEventListener('scroll', () => {
+            // Back to top button
+            const backToTop = document.getElementById('backToTop');
+            if (window.scrollY > 500) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+
+        // Mobile menu
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+        });
+
+        // Smooth scroll for back to top
+        document.getElementById('backToTop').addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuToggle.classList.remove('active');
+            });
+        });
+
+        // Animation for timeline items
+        const timelineItems = document.querySelectorAll('.timeline-item');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        timelineItems.forEach(item => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(50px)';
+            item.style.transition = 'all 0.8s ease';
+            observer.observe(item);
+        });
+
+        // Animation for king cards
+        const kingCards = document.querySelectorAll('.king-card');
+        const kingObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        kingCards.forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(50px)';
+            card.style.transition = 'all 0.5s ease';
+            card.style.transitionDelay = `${index * 0.1}s`;
+            kingObserver.observe(card);
+        });
+
+        // Add hover effect for timeline
+        timelineItems.forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                const year = item.querySelector('.timeline-year');
+                year.style.transform = 'scale(1.1)';
+            });
+            item.addEventListener('mouseleave', () => {
+                const year = item.querySelector('.timeline-year');
+                year.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
